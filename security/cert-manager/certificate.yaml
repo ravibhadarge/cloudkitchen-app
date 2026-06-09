@@ -1,5 +1,5 @@
 # =============================================================================
-# TLS certificate for example.com.
+# TLS certificate for cloudkitchen.example.com.
 #
 # cert-manager obtains a real Let's Encrypt certificate via the
 # letsencrypt-prod ClusterIssuer (HTTP-01 challenge through Traefik) and
@@ -27,6 +27,6 @@ spec:
     name: letsencrypt-prod   # -> letsencrypt-prod for production
     kind: ClusterIssuer
     group: cert-manager.io
-  commonName: example.com
+  commonName: cloudkitchen.example.com
   dnsNames:
-    - example.com
+    - cloudkitchen.example.com
