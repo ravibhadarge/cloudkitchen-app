@@ -9,7 +9,7 @@
 
 # Namespace every resource is created in.
 namespace: cloudkitchen
-# Container registry that holds the service images (GCP Artifact Registry for GKE).
+# Container registry that holds the service images (AWS ECR for EKS).
 imageRegistry: 569285194024.dkr.ecr.us-east-1.amazonaws.com
 # -----------------------------------------------------------------------------
 # Backend microservices (all listen on :8080, expose /healthz and /readyz)
@@ -17,7 +17,7 @@ imageRegistry: 569285194024.dkr.ecr.us-east-1.amazonaws.com
 authService:
   deploymentname: auth-service-deployment
   servicename: auth-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/auth-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/auth-service:v1
   replicas: 1
   port: 8080
   schema: auth # PostgreSQL schema this service owns
@@ -27,7 +27,7 @@ authService:
 userService:
   deploymentname: user-service-deployment
   servicename: user-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/user-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/user-service:v1
   replicas: 1
   port: 8080
   schema: users
@@ -37,7 +37,7 @@ userService:
 restaurantService:
   deploymentname: restaurant-service-deployment
   servicename: restaurant-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/restaurant-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/restaurant-service:v1
   replicas: 1
   port: 8080
   schema: restaurants
@@ -47,7 +47,7 @@ restaurantService:
 menuService:
   deploymentname: menu-service-deployment
   servicename: menu-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/menu-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/menu-service:v1
   replicas: 1
   port: 8080
   schema: menu
@@ -57,7 +57,7 @@ menuService:
 orderService:
   deploymentname: order-service-deployment
   servicename: order-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/order-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/order-service:v1
   replicas: 1
   port: 8080
   schema: orders
@@ -67,7 +67,7 @@ orderService:
 paymentService:
   deploymentname: payment-service-deployment
   servicename: payment-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/payment-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/payment-service:v1
   replicas: 1
   port: 8080
   schema: payments
@@ -77,7 +77,7 @@ paymentService:
 deliveryService:
   deploymentname: delivery-service-deployment
   servicename: delivery-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/delivery-service:v2
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/delivery-service:v2
   replicas: 1
   port: 8080
   schema: delivery
@@ -87,7 +87,7 @@ deliveryService:
 notificationService:
   deploymentname: notification-service-deployment
   servicename: notification-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/notification-service:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/notification-service:v1
   replicas: 1
   port: 8080
   schema: notifications
@@ -100,7 +100,7 @@ notificationService:
 frontend:
   deploymentname: frontend-deployment
   servicename: frontend-service
-  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/frontend:v1
+  image: 569285194024.dkr.ecr.us-east-1.amazonaws.com/cloudkitchen/frontend:v1
   replicas: 1
   port: 8080
   hpa: frontend-autoscaler

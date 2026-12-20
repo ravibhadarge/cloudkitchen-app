@@ -4,12 +4,12 @@
 
 output "cluster_role_arn" {
   description = "ARN of the EKS cluster IAM role."
-  value       = aws_iam_role.cluster.arn
+  value       = try(aws_iam_role.cluster[0].arn, "")
 }
 
 output "node_role_arn" {
   description = "ARN of the EKS worker node IAM role."
-  value       = aws_iam_role.node.arn
+  value       = try(aws_iam_role.node[0].arn, "")
 }
 
 output "aws_load_balancer_controller_role_arn" {
