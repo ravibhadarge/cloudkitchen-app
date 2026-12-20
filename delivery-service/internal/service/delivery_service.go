@@ -76,6 +76,11 @@ func (s *DeliveryService) UpdateStatus(ctx context.Context, id uuid.UUID, status
 	return d, nil
 }
 
+// GetOrderCustomerID returns the customer who owns an order.
+func (s *DeliveryService) GetOrderCustomerID(ctx context.Context, orderID string) (string, error) {
+	return s.repo.GetOrderCustomerID(ctx, orderID)
+}
+
 // GetByOrderID returns the delivery for an order.
 func (s *DeliveryService) GetByOrderID(ctx context.Context, orderID string) (*model.Delivery, error) {
 	return s.repo.GetByOrderID(ctx, orderID)

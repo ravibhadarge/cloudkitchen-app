@@ -70,14 +70,50 @@ func (h *Handler) updateStatus(c *gin.Context) {
 }
 
 func (h *Handler) getByOrder(c *gin.Context) {
-	d, err := h.deliveries.GetByOrderID(c.Request.Context(), c.Param("orderId"))
+	orderID := c.Param("orderId")
+	if _, err := uuid.Parse(orderID); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid order id"})
+		return
+	}
+
+	userIDValue, exists := c.Get(middleware.CtxUserID)
+	userID, ok := userIDValue.(string)
+	if !exists || !ok || userID == "" {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid user identity"})
+		return
+	}
+
+	roleValue, _ := c.Get(middleware.CtxRole)
+	role, _ := roleValue.(string)
+
+	if role == "customer" {
+		ownerID, err := h.deliveries.GetOrderCustomerID(c.Request.Context(), orderID)
+		if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				c.JSON(http.StatusNotFound, gin.H{"error": "order not found"})
+				return
+			}
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to verify order ownership"})
+			return
+		}
+		if ownerID != userID {
+			c.JSON(http.StatusForbidden, gin.H{"error": "not your order"})
+			return
+		}
+	} else {
+		c.JSON(http.StatusForbidden, gin.H{"error": "insufficient role"})
+		return
+	}
+
+	d, err := h.deliveries.GetByOrderID(c.Request.Context(), orderID)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {
 			c.JSON(http.StatusNotFound, gin.H{"error": "delivery not found"})
 			return
 		}
-		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to retrieve delivery"})
 		return
 	}
+
 	c.JSON(http.StatusOK, d)
 }

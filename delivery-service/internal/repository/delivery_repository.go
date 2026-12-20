@@ -67,6 +67,19 @@ func (r *DeliveryRepository) AssignAndCreate(ctx context.Context, orderID string
 	return d, nil
 }
 
+// GetOrderCustomerID returns the customer who owns an order.
+func (r *DeliveryRepository) GetOrderCustomerID(ctx context.Context, orderID string) (string, error) {
+	var customerID string
+	err := r.pool.QueryRow(ctx,
+		`SELECT customer_id FROM orders.orders WHERE id=$1::uuid`,
+		orderID,
+	).Scan(&customerID)
+	if err != nil {
+		return "", fmt.Errorf("get order customer: %w", err)
+	}
+	return customerID, nil
+}
+
 // GetByID returns a delivery by its UUID, or pgx.ErrNoRows.
 func (r *DeliveryRepository) GetByID(ctx context.Context, id uuid.UUID) (*model.Delivery, error) {
 	var d model.Delivery
