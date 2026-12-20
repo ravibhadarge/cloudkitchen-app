@@ -13,6 +13,12 @@ variable "create_irsa_roles" {
   default     = true
 }
 
+variable "create_cluster_roles" {
+  description = "Whether to create the EKS cluster and worker node IAM roles."
+  type        = bool
+  default     = true
+}
+
 variable "oidc_provider_arn" {
   description = "ARN of the EKS cluster OIDC provider (from the eks module). Required when create_irsa_roles is true."
   type        = string

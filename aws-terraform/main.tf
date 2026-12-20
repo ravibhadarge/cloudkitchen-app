@@ -45,11 +45,23 @@ locals {
 module "iam" {
   source = "./modules/iam"
 
-  name_prefix       = local.name_prefix
-  create_irsa_roles = true
-  oidc_provider_arn = module.eks.oidc_provider_arn
-  oidc_provider_url = module.eks.oidc_provider_url
-  tags              = local.common_tags
+  name_prefix          = local.name_prefix
+  create_cluster_roles = true
+  create_irsa_roles    = false
+  tags                 = local.common_tags
+}
+
+# IRSA roles are created after EKS/OIDC exists. Keeping this in a separate
+# module instance avoids a Terraform cycle between IAM and EKS.
+module "irsa" {
+  source = "./modules/iam"
+
+  name_prefix          = local.name_prefix
+  create_cluster_roles = false
+  create_irsa_roles    = true
+  oidc_provider_arn    = module.eks.oidc_provider_arn
+  oidc_provider_url    = module.eks.oidc_provider_url
+  tags                 = local.common_tags
 }
 
 # -----------------------------------------------------------------------------
@@ -114,7 +126,7 @@ module "eks" {
 module "ecr" {
   source = "./modules/ecr"
 
-  name_prefix = local.name_prefix
+  name_prefix = "cloudkitchen"
   # Mutable tags = easy iteration in dev; flip to IMMUTABLE for prod.
   image_tag_mutability = "MUTABLE"
   force_delete         = true
@@ -145,12 +157,12 @@ module "bastion" {
 resource "aws_eks_addon" "ebs_csi" {
   cluster_name                = module.eks.cluster_name
   addon_name                  = "aws-ebs-csi-driver"
-  service_account_role_arn    = module.iam.ebs_csi_driver_role_arn
+  service_account_role_arn    = module.irsa.ebs_csi_driver_role_arn
   resolve_conflicts_on_create = "OVERWRITE"
   resolve_conflicts_on_update = "OVERWRITE"
 
   tags = local.common_tags
 
   # Needs worker nodes (to schedule the controller) and the IRSA role to exist.
-  depends_on = [module.eks, module.iam]
+  depends_on = [module.eks, module.irsa]
 }

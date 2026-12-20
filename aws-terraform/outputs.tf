@@ -41,9 +41,9 @@ output "bastion_public_ip" {
 output "irsa_role_arns" {
   description = "IAM role ARNs for IRSA-enabled cluster add-ons. Pass these into the relevant Helm values."
   value = {
-    aws_load_balancer_controller = module.iam.aws_load_balancer_controller_role_arn
-    external_dns                 = module.iam.external_dns_role_arn
-    cert_manager                 = module.iam.cert_manager_role_arn
-    ebs_csi_driver               = module.iam.ebs_csi_driver_role_arn
+    aws_load_balancer_controller = module.irsa.aws_load_balancer_controller_role_arn
+    external_dns                 = module.irsa.external_dns_role_arn
+    cert_manager                 = module.irsa.cert_manager_role_arn
+    ebs_csi_driver               = module.irsa.ebs_csi_driver_role_arn
   }
 }

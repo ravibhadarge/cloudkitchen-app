@@ -25,14 +25,9 @@ discovered and managed automatically, so adding a new add-on is just a new file.
 
 ## Before you start
 
-Replace the placeholder repo URL in these files with your real Git repository:
-
-- `argocd/project.yaml` (`sourceRepos`)
-- `argocd/root-app.yaml` (`source.repoURL`)
-- `argocd/apps/app-cloudkitchen.yaml` (`source.repoURL`)
-
-(Search the tree for `https://github.com/cloudkitchen/cloudkitchen` — every
-occurrence is flagged with a `<-- REPLACE` comment.)
+The ArgoCD source is configured for `ravibhadarge/cloudkitchen-app` in
+`argocd/project.yaml`, `argocd/root-app.yaml`, and
+`argocd/apps/app-cloudkitchen.yaml`.
 
 ## Bootstrap
 
